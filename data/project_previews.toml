@@ -124,3 +124,59 @@ result = "표시가 지워진 설정에서도 복사본 증가 없음"
 label = "샌드박스 권한"
 summary = "샌드박스 훅 IPC 실패 → 권한 상속·샌드박스 밖 데몬 기동"
 result = "Codex 데스크톱 훅이 데몬을 호출해 캡슐 저장"
+
+[deploy-pipeline]
+period = "2026.11 ~ 진행 중"
+summary = "File in & Out에 묶여 있던 DB·저장소·관측 도구를 공용으로 나누고, MinIO를 Cloudflare R2로 옮기는 배포 파이프라인 재구성"
+intro = "여러 프로젝트가 한 k3s 클러스터에서 DB·파일 저장소·관측 도구를 함께 쓰도록 배포 구성을 바꾸고 있습니다. 위 그림이 최종 목표 구성입니다."
+note = "진행 중인 작업의 초안입니다 (2026-11-30 기준)."
+tech = ["k3s", "Helm", "Terraform", "Jenkins", "Cloudflare R2", "OCI Object Storage", "MariaDB", "k6"]
+roles = [
+  { label = "설계", text = "공용 계층 분리·R2 전환 순서와 되돌리기 계획" },
+  { label = "전환", text = "사전 복사·실시간 복사·대조 후 무중단 전환" },
+  { label = "검증", text = "k6로 전환 중 읽기·쓰기 실패 건수 기록" },
+]
+tab_labels = ["구성", "트러블슈팅", "결과"]
+features = [
+  "앱 namespace에는 앱만, DB는 공용 data namespace, 관측 도구(Prometheus·Grafana·Jaeger·Kiali)는 공용",
+  "파일 저장소는 Cloudflare R2 하나로, 프로젝트마다 버킷과 접근 키를 따로",
+  "R2와 DB 백업은 버전 관리되는 OCI Object Storage에 매일 보관",
+]
+validation = "File in & Out·Callog 저장소 전환과 공용 DB 이전이 남아 있습니다. 끝나면 수치를 갱신합니다."
+
+[deploy-pipeline.background]
+label = "변경 배경"
+text = [
+  "처음에는 File in & Out을 배포하려고 만든 구성이라 DB·MinIO·관측 도구가 모두 File in & Out 배포 안에 있었고, 나중에 올린 한갓제주는 이것을 빌려 썼습니다.",
+  "모든 프로젝트가 쉽게 붙어 쓸 수 있도록 공용 계층으로 나누고, MinIO는 Cloudflare R2로 바꿔 MinIO가 쓰던 클러스터 자원을 앱에 더 쓸 수 있게 합니다.",
+]
+before_image = "images/projects/deploy-pipeline/deploy-pipeline.before.png"
+before_label = "이전"
+after_image = "images/projects/deploy-pipeline/deploy-pipeline.after.png"
+after_label = "이후 (목표)"
+
+[[deploy-pipeline.cases]]
+label = "Sippy 503"
+summary = "한갓제주 전환 직후 방금 바꾼 사진 읽기 4건 실패 → Sippy 비밀번호 재설정 + Cloudflare 캐시 우회 규칙으로 해결"
+result = "시험한 확장자(txt·png·jpg·bin·csv) 모두 첫 요청에 성공"
+
+[[deploy-pipeline.cases]]
+label = "새 파드 연결 실패"
+summary = "새 백업 파드만 R2 연결 실패(no route to host) → 파드 네트워크 규칙이 늦게 붙는 문제, 시작 전 대기·재시도로 해결"
+result = "백업 작업 정상 실행"
+
+[[deploy-pipeline.results]]
+label = "한갓제주 전환"
+result = "전환 중 이미지 읽기 실패 0 / 6,749, 사진 바꾸기 338건 모두 성공"
+
+[[deploy-pipeline.results]]
+label = "대조"
+result = "객체 키·크기·SHA-256 일치 (사전 복사 16/16)"
+
+[[deploy-pipeline.results]]
+label = "업로드 코드"
+result = "File in & Out 운영 점검 7/7 통과"
+
+[[deploy-pipeline.results]]
+label = "백업"
+result = "매일 01:30 OCI 보관, 복원 시험 성공"
