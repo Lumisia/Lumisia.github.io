@@ -57,7 +57,7 @@
       {{- /* 분류 탭: 프로젝트 front matter의 project_group (기본 Backend). 프로젝트가 있는 분류가 2개 이상일 때만 제목 옆에 ALL + 분류 탭을 표시한다. */}}
       {{- $projects := (where .Site.RegularPages "Section" "projects").ByWeight }}
       {{- $groups := slice }}
-      {{- range slice "Backend" "AI" }}
+      {{- range slice "Backend" "CI/CD" "AI" }}
         {{- $name := . }}
         {{- $items := slice }}
         {{- range $projects }}{{ if eq (.Params.project_group | default "Backend") $name }}{{ $items = $items | append . }}{{ end }}{{ end }}
@@ -73,7 +73,7 @@
         {{- if gt (len $groups) 1 }}
         <div class="project-tabs" role="tablist" aria-label="프로젝트 분류" data-project-tabs>
           {{- range $i, $g := $groups }}
-          <button type="button" role="tab" id="project-tab-{{ lower $g.name }}" aria-controls="project-panel-{{ lower $g.name }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" tabindex="{{ if eq $i 0 }}0{{ else }}-1{{ end }}">{{ $g.name }}</button>
+          <button type="button" role="tab" id="project-tab-{{ $g.name | lower | replaceRE "[^a-z0-9]+" "-" }}" aria-controls="project-panel-{{ $g.name | lower | replaceRE "[^a-z0-9]+" "-" }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" tabindex="{{ if eq $i 0 }}0{{ else }}-1{{ end }}">{{ $g.name }}</button>
           {{- end }}
         </div>
         {{- end }}
@@ -82,7 +82,7 @@
       {{- $count := len $g.items }}
       {{- $gridMod := "" }}
       {{- if eq $count 1 }}{{- $gridMod = " proj-grid--1" }}{{- else if eq $count 2 }}{{- $gridMod = " proj-grid--2" }}{{- end }}
-      <div class="proj-grid{{ $gridMod }}"{{ if gt (len $groups) 1 }} role="tabpanel" id="project-panel-{{ lower $g.name }}" aria-labelledby="project-tab-{{ lower $g.name }}"{{ if ne $i 0 }} hidden{{ end }}{{ end }}>
+      <div class="proj-grid{{ $gridMod }}"{{ if gt (len $groups) 1 }} role="tabpanel" id="project-panel-{{ $g.name | lower | replaceRE "[^a-z0-9]+" "-" }}" aria-labelledby="project-tab-{{ $g.name | lower | replaceRE "[^a-z0-9]+" "-" }}"{{ if ne $i 0 }} hidden{{ end }}{{ end }}>
         {{- range $g.items }}
         {{ partial "project-card.html" . }}
         {{- end }}
