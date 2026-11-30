@@ -66,23 +66,48 @@
           {{- end }}
         {{- end }}
         <p class="preview-intro">{{ $preview.intro }}</p>
+        {{- /* 선택: background(변경 배경 탭 + 이전/이후 그림), tab_labels(나머지 탭 이름 3개), results(결과 탭을 cases 대신 이 목록으로) */}}
+        {{- $labels := $preview.tab_labels | default (slice "핵심 기능" "문제와 해결" "결과·검증") }}
+        {{- $tabs := slice }}
+        {{- with $preview.background }}{{ $tabs = $tabs | append (dict "key" "background" "label" (.label | default "변경 배경")) }}{{ end }}
+        {{- $tabs = $tabs | append (dict "key" "features" "label" (index $labels 0)) (dict "key" "cases" "label" (index $labels 1)) (dict "key" "results" "label" (index $labels 2)) }}
         <div class="preview-tabs" role="tablist" aria-label="{{ $project.Title }} 소개 항목">
-          {{- range $index, $label := slice "핵심 기능" "문제와 해결" "결과·검증" }}
-          <button type="button" role="tab" id="{{ $id }}-tab-{{ $index }}" aria-controls="{{ $id }}-panel-{{ $index }}" aria-selected="{{ if eq $index 0 }}true{{ else }}false{{ end }}" tabindex="{{ if eq $index 0 }}0{{ else }}-1{{ end }}">{{ $label }}</button>
+          {{- range $index, $tab := $tabs }}
+          <button type="button" role="tab" id="{{ $id }}-tab-{{ $index }}" aria-controls="{{ $id }}-panel-{{ $index }}" aria-selected="{{ if eq $index 0 }}true{{ else }}false{{ end }}" tabindex="{{ if eq $index 0 }}0{{ else }}-1{{ end }}">{{ $tab.label }}</button>
           {{- end }}
         </div>
-        <div class="preview-panel" role="tabpanel" id="{{ $id }}-panel-0" aria-labelledby="{{ $id }}-tab-0" tabindex="0">
+        {{- range $index, $tab := $tabs }}
+        <div class="preview-panel" role="tabpanel" id="{{ $id }}-panel-{{ $index }}" aria-labelledby="{{ $id }}-tab-{{ $index }}" tabindex="0"{{ if ne $index 0 }} hidden{{ end }}>
+          {{- if eq $tab.key "background" }}
+          {{- with $preview.background }}
+          {{- range .text }}<p class="preview-background-text">{{ . }}</p>{{ end }}
+          <div class="preview-compare">
+            {{- range $side := slice "before" "after" }}
+            {{- with resources.Get (index $preview.background (printf "%s_image" $side)) }}
+            {{- $label := index $preview.background (printf "%s_label" $side) | default (cond (eq $side "before") "이전" "이후") }}
+            {{- $img := .Resize "1600x webp q85" }}
+            <figure class="preview-compare-item">
+              <figcaption>{{ $label }}</figcaption>
+              <a href="{{ .RelPermalink }}" target="_blank" rel="noopener" aria-label="{{ $project.Title }} {{ $label }} 구성도 크게 보기">
+                <img src="{{ $img.RelPermalink }}" alt="{{ $project.Title }} {{ $label }} 구성도" width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy">
+              </a>
+            </figure>
+            {{- end }}
+            {{- end }}
+          </div>
+          {{- end }}
+          {{- else if eq $tab.key "features" }}
           <ul class="preview-features">{{ range $preview.features }}<li>{{ . }}</li>{{ end }}</ul>
-        </div>
-        <div class="preview-panel" role="tabpanel" id="{{ $id }}-panel-1" aria-labelledby="{{ $id }}-tab-1" tabindex="0" hidden>
+          {{- else if eq $tab.key "cases" }}
           <ul class="preview-cases">
             {{ range $preview.cases }}<li>{{ .summary }}</li>{{ end }}
           </ul>
-        </div>
-        <div class="preview-panel" role="tabpanel" id="{{ $id }}-panel-2" aria-labelledby="{{ $id }}-tab-2" tabindex="0" hidden>
-          <ul class="preview-results">{{ range $preview.cases }}<li><strong>{{ .label }}</strong><span>{{ .result }}</span></li>{{ end }}</ul>
+          {{- else }}
+          <ul class="preview-results">{{ range ($preview.results | default $preview.cases) }}<li><strong>{{ .label }}</strong><span>{{ .result }}</span></li>{{ end }}</ul>
           {{ with $preview.validation }}<p class="preview-validation">{{ . }}</p>{{ end }}
+          {{- end }}
         </div>
+        {{- end }}
       </div>
     </div>
   </div>
