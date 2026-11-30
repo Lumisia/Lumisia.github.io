@@ -26,3 +26,13 @@
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Local diagram generator (scripts, logos, renders, reference images).
+# Only the finished images under assets/ are committed.
+/architecture/
+
+# Infra runbooks hold server addresses; this repo is public.
+/docs/runbooks/
+
+# Draft exports
+*.draft.*
