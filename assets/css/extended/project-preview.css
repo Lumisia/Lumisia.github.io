@@ -61,6 +61,12 @@ body.preview-open { overflow: hidden; }
 .preview-results strong { flex: 0 0 auto; color: var(--blue-deep); font-size: 12px; font-weight: 650; }
 .preview-results span { word-break: keep-all; overflow-wrap: anywhere; }
 .project-preview .preview-validation { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--blue-hair); color: var(--ink-dim); font-size: 11.5px; line-height: 1.7; word-break: keep-all; }
+.preview-background-text { margin-bottom: 8px; font-size: 13.5px; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
+.preview-compare { display: grid; gap: 14px; margin-top: 14px; }
+.preview-compare-item { margin: 0; }
+.preview-compare-item figcaption { margin-bottom: 6px; color: var(--blue-deep); font-size: 12px; font-weight: 650; }
+.preview-compare-item a { display: block; border: 1px solid var(--blue-hair); border-radius: 10px; overflow: hidden; background: #fff; }
+.preview-compare-item img { display: block; width: 100%; height: auto; }
 .preview-gallery { padding: 32px; }
 .preview-gallery-header { padding-right: 32px; }
 .preview-gallery-back { min-height: 36px; padding: 3px 0; border: 0; background: transparent; color: var(--blue-deep) !important; font-size: 13px !important; }
