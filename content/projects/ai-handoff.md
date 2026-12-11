@@ -412,7 +412,6 @@ result = '''
 <span class="stack"><img src="https://cdn.jsdelivr.net/gh/ratatui/ratatui@main/assets/logo.svg" alt="Ratatui 아이콘">Ratatui · Crossterm</span>
 <span class="stack"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tauri/tauri-original.svg" alt="Tauri 아이콘">Tauri 2</span>
 <span class="stack"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React 아이콘">React 18</span>
-<span class="stack"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript 아이콘">TypeScript</span>
 <span class="stack"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" alt="Vite 아이콘">Vite</span>
 </div>
 </div>

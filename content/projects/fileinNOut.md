@@ -21,7 +21,7 @@ responsibility = "웹소켓 및 백엔드 담당 (워크스페이스·권한 API
 architecture_after_image = "images/projects/fileinnout/fileinnout.system_architecture.after.png"
 architecture_before_label = "Before · 팀 프로젝트 (AWS)"
 architecture_after_label = "After · 수료 후 개인 운영 (OCI k3s)"
-architecture_compare_note = "팀 프로젝트 당시에는 AWS 구성으로 배포했습니다. 수료 후 개인 운영으로 이어가면서 OCI k3s 환경을 새로 구축했으며, 기존 데이터를 옮기는 마이그레이션은 진행하지 않았습니다."
+architecture_compare_note = "팀 프로젝트 당시에는 AWS 구성으로 배포했습니다. 수료 후 개인 운영으로 이어가면서 OCI k3s 환경을 새로 구축했으며, 기존 데이터를 옮기는 마이그레이션은 진행하지 않았습니다. After 그림은 이후 OCI 안에서 DB를 공용 data 네임스페이스로, 파일을 Cloudflare R2로 옮긴 뒤의 구성입니다."
 
 [[highlights]]
 value = "수료 후 127 커밋"
