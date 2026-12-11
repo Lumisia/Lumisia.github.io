@@ -91,7 +91,7 @@ period = "2026.06.19 ~ 진행 중"
 summary = "Claude Code와 Codex 사이에서 작업 목표와 진행 상황을 로컬 캡슐로 넘겨주는 인계 도구"
 intro = "Claude Code와 Codex 사이에서 작업 상태를 캡슐로 넘겨 이어서 작업하게 하는 개인 개발 도구입니다."
 note = "설계는 직접 했고, 구현은 AI(Claude Code · Codex)로 진행했습니다."
-tech = ["Rust", "clap", "serde", "Ratatui", "Tauri 2", "React 18", "TypeScript", "GitHub Actions", "NSIS"]
+tech = ["Rust", "clap", "serde", "Ratatui", "Tauri 2", "React 18", "GitHub Actions", "NSIS"]
 roles = [
   { label = "설계", text = "훅·IPC·데몬 구조와 캡슐 저장 방식 설계" },
   { label = "동작 규칙", text = "캡슐 인계·재질문 방지 규칙 결정" },
@@ -126,57 +126,95 @@ summary = "샌드박스 훅 IPC 실패 → 권한 상속·샌드박스 밖 데�
 result = "Codex 데스크톱 훅이 데몬을 호출해 캡슐 저장"
 
 [deploy-pipeline]
-period = "2026.11 ~ 진행 중"
-summary = "File in & Out에 묶여 있던 DB·저장소·관측 도구를 공용으로 나누고, MinIO를 Cloudflare R2로 옮기는 배포 파이프라인 재구성"
-intro = "여러 프로젝트가 한 k3s 클러스터에서 DB·파일 저장소·관측 도구를 함께 쓰도록 배포 구성을 바꾸고 있습니다. 위 그림이 최종 목표 구성입니다."
-note = "진행 중인 작업의 초안입니다 (2026-11-30 기준)."
-tech = ["k3s", "Helm", "Terraform", "Jenkins", "Cloudflare R2", "OCI Object Storage", "MariaDB", "k6"]
+summary = "세 이미지에 같은 커밋 태그를 붙이고, 앱 배포에서 공용 DB와 파일 저장소를 분리했습니다."
+period = "2026.11 ~ 진행 중 · 개인 운영"
+intro = "File in & Out의 세 이미지가 같은 커밋인지 확인하고, 새 파드가 준비됐는지 각각 점검합니다. 데이터는 공용 DB와 서비스별 R2 버킷에서 관리합니다."
+tech = ["Jenkins", "Docker", "Helm", "Kubernetes (k3s)", "OCI"]
 roles = [
-  { label = "설계", text = "공용 계층 분리·R2 전환 순서와 되돌리기 계획" },
-  { label = "전환", text = "사전 복사·실시간 복사·대조 후 무중단 전환" },
-  { label = "검증", text = "k6로 전환 중 읽기·쓰기 실패 건수 기록" },
+  { label = "빌드", text = "커밋으로 식별하는 앱 이미지 빌드와 배포" },
+  { label = "검증", text = "서비스별 롤아웃 완료 확인" },
 ]
-tab_labels = ["구성", "트러블슈팅", "결과"]
-features = [
-  "앱 namespace에는 앱만, DB는 공용 data namespace, 관측 도구(Prometheus·Grafana·Jaeger·Kiali)는 공용",
-  "파일 저장소는 Cloudflare R2 하나로, 프로젝트마다 버킷과 접근 키를 따로",
-  "R2와 DB 백업은 버전 관리되는 OCI Object Storage에 매일 보관",
-]
-validation = "File in & Out·Callog 저장소 전환과 공용 DB 이전이 남아 있습니다. 끝나면 수치를 갱신합니다."
-
+tab_labels = ["배포 흐름", "바꾸는 것", "v1"]
+features = ["커밋에서 이미지 세 개를 빌드하고 같은 태그로 배포합니다.", "Helm에 환경별 설정을 적용하고 Kubernetes의 준비 상태를 확인합니다."]
 [deploy-pipeline.background]
-label = "변경 배경"
-text = [
-  "처음에는 File in & Out을 배포하려고 만든 구성이라 DB·MinIO·관측 도구가 모두 File in & Out 배포 안에 있었고, 나중에 올린 한갓제주는 이것을 빌려 썼습니다.",
-  "모든 프로젝트가 쉽게 붙어 쓸 수 있도록 공용 계층으로 나누고, MinIO는 Cloudflare R2로 바꿔 MinIO가 쓰던 클러스터 자원을 앱에 더 쓸 수 있게 합니다.",
-]
+label = "아키텍처"
+text = ["이전 구성과 목표 구성입니다. 관측 도구 공용화는 목표에 포함되며, 공용 DB와 저장소의 실제 이전 결과는 마이그레이션 상세 문서에 정리했습니다."]
 before_image = "images/projects/deploy-pipeline/deploy-pipeline.before.png"
 before_label = "이전"
 after_image = "images/projects/deploy-pipeline/deploy-pipeline.after.png"
 after_label = "이후 (목표)"
 
 [[deploy-pipeline.cases]]
+summary = "공용 MariaDB는 별도 네임스페이스에 배포하고, 세 서비스의 파일 저장소는 R2를 사용합니다."
+
+[[deploy-pipeline.results]]
+label = "File in & Out · 리비전 55"
+result = "공용 MariaDB와 R2를 사용합니다. 기존 MinIO 호환 경로를 정리하고 웹 업로드와 다운로드를 확인했습니다."
+[[deploy-pipeline.results]]
+label = "Callog · 리비전 7"
+result = "재배포 뒤에도 공용 MariaDB에 연결됐습니다. 이전 전후 테이블 57개의 대조 차이는 0이었습니다."
+
+[oci-db-minio-migration]
+period = "2026.11.25 ~ 2026.12.08 · 개인 운영"
+summary = "File in & Out과 한갓제주의 파일 저장소를 운영 중에 MinIO에서 Cloudflare R2로 전환하고, Callog도 R2에 연결했습니다. File in & Out과 Callog는 공용 MariaDB를 사용합니다."
+intro = "File in & Out은 롤링 배포로 파일 저장소를 R2로 전환하고, Callog는 롤링 배포로 R2에 연결해 R2의 파일을 직접 읽는지 확인했습니다. 공용 DB 이전은 별도로 진행했습니다. File in & Out은 운영 중에 전환해 쓰기 응답 121건을 새 DB 행과 대조했고, 데모 서비스인 Callog는 계획 중단 방식으로 옮겨 테이블 57개를 대조했습니다."
+note = "2026년 12월 8일 재측정까지 반영했습니다."
+tech = ["k3s", "Helm", "Terraform", "Jenkins", "Cloudflare R2", "OCI Object Storage", "MariaDB", "k6"]
+roles = [
+  { label = "설계", text = "공용 계층 분리·R2 전환 순서와 되돌리기 계획" },
+  { label = "전환", text = "기존 앱이 요청을 처리하는 동안 서비스별 저장소를 R2로 전환" },
+  { label = "검증", text = "k6로 전환 중 읽기·쓰기 실패 건수 기록" },
+]
+tab_labels = ["구성", "트러블슈팅", "결과"]
+features = [
+  "File in & Out·Callog는 공용 DB 사용, 한갓제주는 기존 DB 유지. 관측 도구 공용화는 목표 구성",
+  "파일 저장소는 Cloudflare R2 하나로, 프로젝트마다 버킷과 접근 키를 따로",
+  "R2와 DB 백업은 버전 관리되는 OCI Object Storage에 매일 보관",
+]
+validation = "운영 DB 전환 시험 362건 모두 HTTP 200. 쓰기 응답 121건과 새 DB 행이 일치했습니다."
+
+[oci-db-minio-migration.background]
+label = "변경 배경"
+text = [
+  "처음에는 File in & Out을 배포하려고 만든 구성이라 DB·MinIO·관측 도구가 모두 File in & Out 배포 안에 있었고, 나중에 올린 한갓제주는 이것을 빌려 썼습니다.",
+  "서비스별 R2 버킷으로 옮기고 MinIO를 철거했습니다. File in & Out과 Callog의 데이터를 공용 DB로 이전했습니다.",
+]
+[[oci-db-minio-migration.cases]]
 label = "Sippy 503"
 summary = "한갓제주 전환 직후 방금 바꾼 사진 읽기 4건 실패 → Sippy 비밀번호 재설정 + Cloudflare 캐시 우회 규칙으로 해결"
 result = "시험한 확장자(txt·png·jpg·bin·csv) 모두 첫 요청에 성공"
 
-[[deploy-pipeline.cases]]
-label = "새 파드 연결 실패"
-summary = "새 백업 파드만 R2 연결 실패(no route to host) → 파드 네트워크 규칙이 늦게 붙는 문제, 시작 전 대기·재시도로 해결"
-result = "백업 작업 정상 실행"
+[[oci-db-minio-migration.cases]]
+label = "DB 전환·재시작 리허설"
+summary = "DB 전환과 재시작 리허설에서 끊긴 연결로 HTTP 500 네 건이 발생했습니다. 운영 전환 전 세션 종료 방식과 앱의 연결 오류 처리를 바꿨습니다."
+result = "운영 전환에서 관측한 요청 362건 모두 HTTP 200. 쓰기 응답 121건을 새 DB에서 대조했습니다."
 
-[[deploy-pipeline.results]]
+[[oci-db-minio-migration.cases]]
+label = "DB 이전 후 배포 초기화"
+summary = "공용 DB 전환을 검증한 뒤 File in & Out의 옛 DB 복사본을 정리하기로 결정했습니다. 다음 배포에서 복사본이 다시 생기지 않도록 OCI의 초기화 작업도 껐습니다."
+result = "운영 배포 뒤 옛 DB 쓰기 0건, 공용 DB의 File in & Out 테이블 25개와 앱 연결 10개 확인"
+
+[[oci-db-minio-migration.cases]]
+label = "공인 IP 공개"
+summary = "공개 PR에 올라간 운영 원본 IP를 시험 코드의 실행 설정으로 분리하고, 로컬 작업 폴더와 커밋·푸시 검사로 새 노출을 줄였습니다."
+result = "당시 자체 시험 22개 통과, 전환 후 임시 도구 제거. 최초 공개 이력은 남아 있습니다."
+
+[[oci-db-minio-migration.results]]
 label = "한갓제주 전환"
-result = "전환 중 이미지 읽기 실패 0 / 6,749, 사진 바꾸기 338건 모두 성공"
+result = "기존 이미지 읽기 6,749/6,749, 사진 변경 338/338, 변경 직후 읽기 334/338 성공"
 
-[[deploy-pipeline.results]]
+[[oci-db-minio-migration.results]]
 label = "대조"
 result = "객체 키·크기·SHA-256 일치 (사전 복사 16/16)"
 
-[[deploy-pipeline.results]]
+[[oci-db-minio-migration.results]]
 label = "업로드 코드"
 result = "File in & Out 운영 점검 7/7 통과"
 
-[[deploy-pipeline.results]]
+[[oci-db-minio-migration.results]]
 label = "백업"
 result = "매일 01:30 OCI 보관, 복원 시험 성공"
+
+[[oci-db-minio-migration.results]]
+label = "공용 DB 전환"
+result = "File in & Out의 첫 새 DB 커밋은 2.175초, Callog는 테이블 57개의 대조 차이 0건"
