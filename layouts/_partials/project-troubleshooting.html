@@ -1,0 +1,98 @@
+{{- with .Params.troubleshooting }}
+<section id="troubleshooting" class="proj-detail-section proj-troubleshooting-section">
+  <h2 class="proj-sec-h">{{ $.Params.troubleshooting_title | default "문제 해결과 설계 판단" }}</h2>
+  <div class="troubleshooting-list">
+    {{- range . }}
+    {{- $case := . }}
+    <article class="troubleshooting-card"{{ with .anchor }} id="{{ . }}"{{ end }}>
+      {{- with .title }}<h3 class="proj-detail-title">{{ . }}</h3>{{- end }}
+      {{- with .kind }}<p class="proj-detail-copy"><strong>{{ . }}</strong></p>{{- end }}
+      <div class="troubleshooting-flow">
+        {{- $architectureAlt := .architecture_alt | default "기능 전체 아키텍처" }}
+        {{- with .architecture_image }}
+        {{- with resources.Get . }}
+        <section class="troubleshooting-step troubleshooting-step--architecture">
+          <h4>{{ $case.architecture_label | default "전체 아키텍처" }}</h4>
+          {{- with $case.architecture_marks }}
+          {{ partial "evidence-figure.html" (dict "image" (resources.Get $case.architecture_image) "caption" $architectureAlt "marks" .) }}
+          {{- else }}
+          <a href="{{ .RelPermalink }}" target="_blank" rel="noopener" aria-label="{{ $architectureAlt }} 크게 보기">
+            <img src="{{ .RelPermalink }}" alt="{{ $architectureAlt }}" loading="lazy">
+          </a>
+          {{- end }}
+        </section>
+        {{- end }}
+        {{- end }}
+        {{- with .cause }}
+        <section class="troubleshooting-step">
+          <h4>{{ $case.cause_label | default "문제 원인" }}</h4>
+          <div>{{ $.RenderString . }}</div>
+        </section>
+        {{- end }}
+        {{- with .investigation }}
+        <section class="troubleshooting-step">
+          <h4>{{ $case.investigation_label | default "원인 조사" }}</h4>
+          <div>{{ $.RenderString . }}</div>
+        </section>
+        {{- end }}
+        {{- with .solution }}
+        <section class="troubleshooting-step troubleshooting-step--solution">
+          <h4>{{ $case.solution_label | default "해결 과정" }}</h4>
+          <div>{{ $.RenderString . }}</div>
+        </section>
+        {{- end }}
+        {{- with .followup_image }}
+        {{- with resources.Get . }}
+        {{- $followupAlt := $case.followup_image_alt | default "이어서 생긴 문제 구조" }}
+        <section class="troubleshooting-step troubleshooting-step--architecture">
+          <h4>{{ $case.followup_image_label | default "문제 상황" }}</h4>
+          {{- with $case.followup_marks }}
+          {{ partial "evidence-figure.html" (dict "image" (resources.Get $case.followup_image) "caption" $followupAlt "marks" .) }}
+          {{- else }}
+          <a href="{{ .RelPermalink }}" target="_blank" rel="noopener" aria-label="{{ $followupAlt }} 크게 보기">
+            <img src="{{ .RelPermalink }}" alt="{{ $followupAlt }}" loading="lazy">
+          </a>
+          {{- end }}
+        </section>
+        {{- end }}
+        {{- end }}
+        {{- with .followup }}
+        <section class="troubleshooting-step">
+          <h4>{{ $case.followup_label | default "이어서 생긴 문제" }}</h4>
+          <div>{{ $.RenderString . }}</div>
+        </section>
+        {{- end }}
+        {{- with .followup_solution }}
+        <section class="troubleshooting-step troubleshooting-step--solution">
+          <h4>{{ $case.followup_solution_label | default "해결 과정" }}</h4>
+          <div>{{ $.RenderString . }}</div>
+        </section>
+        {{- end }}
+        {{- with .result }}
+        <section class="troubleshooting-step troubleshooting-step--solution">
+          <h4>{{ $case.result_label | default "결과" }}</h4>
+          <div>{{ $.RenderString . }}</div>
+        </section>
+        {{- end }}
+        {{- with .recording }}
+        <section class="troubleshooting-step">
+          {{ partial "migration-recording.html" . }}
+        </section>
+        {{- end }}
+        {{- with .evidence }}
+        <section class="troubleshooting-step troubleshooting-step--evidence">
+          <h4>코드·검증 자료</h4>
+          <ul>
+            {{- range . }}
+            <li><a class="external-content-link" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "content-link-icon.html" .url }}{{ .label }}</a></li>
+            {{- end }}
+          </ul>
+          {{- with $case.evidence_note }}<div>{{ $.RenderString . }}</div>{{- end }}
+        </section>
+        {{- end }}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

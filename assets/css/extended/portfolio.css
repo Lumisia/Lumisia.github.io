@@ -1055,7 +1055,7 @@ h2.proj-sec-h {
  font-weight: 700;
  white-space: nowrap;
 }
-.troubleshooting-step img {
+.troubleshooting-step img:not(.content-link-icon, .evidence-frame img) {
  display: block;
  width: auto;
  max-width: min(100%, 760px);
@@ -1222,7 +1222,8 @@ h2.proj-sec-h {
 .troubleshooting-step summary { cursor: pointer; color: var(--blue-deep); font-weight: 650; }
 .troubleshooting-step--architecture img { cursor: zoom-in; }
 
-.troubleshooting-step--evidence a {
+.troubleshooting-step--evidence a,
+.troubleshooting-step li > a.external-content-link {
   color: var(--blue-deep);
   text-decoration: underline;
   text-underline-offset: 3px;

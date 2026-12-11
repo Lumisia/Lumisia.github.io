@@ -1,0 +1,12 @@
+{{- $url := urls.Parse . -}}
+{{- $host := lower $url.Hostname -}}
+{{- $siteHost := lower (urls.Parse site.BaseURL).Hostname -}}
+{{- if and $host (ne $host $siteHost) (or (not $url.Scheme) (in (slice "http" "https") (lower $url.Scheme))) -}}
+  {{- if in (slice "github.com" "www.github.com") $host -}}
+    {{- with resources.Get "images/projects/deploy-pipeline/github-original.svg" -}}
+      <img class="content-link-icon content-link-icon--github" src="{{ .RelPermalink }}" width="16" height="16" alt="" aria-hidden="true">
+    {{- end -}}
+  {{- else -}}
+    <svg class="content-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6"/></svg>
+  {{- end -}}
+{{- end -}}

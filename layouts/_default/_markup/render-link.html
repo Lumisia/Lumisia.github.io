@@ -1,0 +1,2 @@
+{{- $icon := partial "content-link-icon.html" .Destination -}}
+<a href="{{ .Destination }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $icon }} class="external-content-link"{{ end }}>{{ $icon }}{{ .Text }}</a>

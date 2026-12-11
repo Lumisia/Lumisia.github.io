@@ -1,0 +1,6 @@
+{{- $source := .Get 0 -}}
+{{- with resources.Get $source -}}
+  {{- partial "evidence-figure.html" (dict "image" . "caption" ($.Get 1) "marks" ($.Get 2)) -}}
+{{- else -}}
+  {{- errorf "Missing portfolio evidence %q at %s" $source $.Position -}}
+{{- end -}}
