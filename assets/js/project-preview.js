@@ -3,8 +3,9 @@
   if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
 
   document.querySelectorAll('.project-preview').forEach((dialog) => {
-    const trigger = document.querySelector(`[data-project-open="${dialog.id}"]`);
-    if (!trigger) return;
+    const triggers = document.querySelectorAll(`[data-project-open="${dialog.id}"]`);
+    if (!triggers.length) return;
+    let opener;
     const summary = dialog.querySelector('[data-preview-summary]');
     const gallery = dialog.querySelector('[data-preview-gallery]');
     const tabs = [...dialog.querySelectorAll('[role="tab"]')];
@@ -52,22 +53,25 @@
       }
     }
 
-    trigger.setAttribute('aria-haspopup', 'dialog');
-    trigger.setAttribute('aria-controls', dialog.id);
-    trigger.addEventListener('click', (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
-      showSummary();
-      selectTab(0);
-      dialog.showModal();
-      dialog.scrollTop = 0;
-      document.body.classList.add('preview-open');
+    triggers.forEach((trigger) => {
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-controls', dialog.id);
+      trigger.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        opener = trigger;
+        showSummary();
+        selectTab(0);
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        document.body.classList.add('preview-open');
+      });
     });
 
     dialog.querySelector('[data-preview-close]').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
       document.body.classList.remove('preview-open');
-      trigger.focus({ preventScroll: true });
+      opener?.focus({ preventScroll: true });
     });
     // A click on the backdrop closes the dialog; dragging from its contents does not.
     let startedOnBackdrop = false;

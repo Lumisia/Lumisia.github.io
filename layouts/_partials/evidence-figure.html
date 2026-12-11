@@ -1,0 +1,12 @@
+<figure class="migration-evidence">
+  <a class="evidence-frame" href="{{ .image.RelPermalink }}" target="_blank" rel="noopener" aria-label="{{ .caption }} · 원본 크기로 보기">
+    <img src="{{ .image.RelPermalink }}" alt="{{ .caption }}" width="{{ .image.Width }}" height="{{ .image.Height }}" loading="lazy" decoding="async">
+    {{- with .marks }}
+    {{- range split . "|" }}
+      {{- $v := split . "," }}
+      <span aria-hidden="true" class="evidence-mark" style="{{ printf "left:%s%%;top:%s%%;width:%s%%;height:%s%%;" (index $v 0) (index $v 1) (index $v 2) (index $v 3) | safeCSS }}"></span>
+    {{- end }}
+    {{- end }}
+  </a>
+  <figcaption>{{ .caption }}</figcaption>
+</figure>

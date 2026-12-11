@@ -49,7 +49,6 @@ label = "Frontend"
   label = "언어"
   items = [
     { name = "JavaScript", icon = "javascript/javascript-original.svg", used = ["F", "C", "H"] },
-    { name = "TypeScript", icon = "typescript/typescript-original.svg", used = ["H"] },
   ]
 
   [[groups.rows]]
@@ -120,8 +119,7 @@ label = "측정·협업 도구"
   [[groups.rows]]
   label = "테스트·부하"
   items = [
-    { name = "JUnit 5", icon = "junit/junit-original.svg", used = ["F", "C", "H"] },
-    { name = "Vitest", icon = "vitest/vitest-original.svg", used = ["F", "H"] },
+    { name = "k6", badge = "k6", used = ["F", "H"] },
     { name = "nGrinder", badge = "nG", badgeClass = "ib-ngrinder", used = ["F", "C"] },
   ]
 

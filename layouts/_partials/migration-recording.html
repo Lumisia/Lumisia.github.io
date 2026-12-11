@@ -1,0 +1,7 @@
+{{- $url := printf "media/oci-db-minio-migration/%s.mp4" .file | relURL -}}
+{{- /* Optional start offset in seconds, applied as a W3C Media Fragment (#t=N). */ -}}
+{{- with .start }}{{ $url = printf "%s#t=%v" $url . }}{{ end -}}
+<figure class="migration-film">
+  <video controls playsinline preload="none" aria-label="{{ .caption }}" src="{{ $url }}" poster="{{ printf "media/oci-db-minio-migration/%s.jpg" .file | relURL }}"></video>
+  <figcaption>{{ .caption }} · 전체 녹화</figcaption>
+</figure>
