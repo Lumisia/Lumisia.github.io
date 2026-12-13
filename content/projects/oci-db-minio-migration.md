@@ -98,7 +98,7 @@ evidence = [
 [[troubleshooting]]
 anchor = "origin-ip-disclosure"
 title = "실수로 공개했던 IP를 교체하고 새 도메인으로 옮겼습니다"
-kind = "File in & Out·Callog · 도메인 전환 · 12월 11~12일"
+kind = "후속 작업 · File in & Out·Callog · 도메인 전환 · 12월 11~12일"
 cause_label = "문제 원인"
 cause = """DB 전환을 관측하는 k6 스크립트가 Cloudflare를 거치지 않고 운영 원본에 연결하도록 `hosts` 설정에 OCI 공인 IP를 적었습니다. 11월 25일 이 코드가 공개 PR로 병합됐고, PR 본문의 `curl --resolve` 검증 명령에도 같은 주소가 들어갔습니다. 현재 코드에서 주소를 지운 뒤에도 공개된 과거 커밋과 PR 본문에 옛 주소가 남았습니다.
 

@@ -33,6 +33,7 @@ points = [
   "부트캠프 팀 프로젝트를 개인 저장소로 이어받아 GitHub push → 이미지 빌드 → Helm 배포를 Jenkins 파이프라인으로 자동화하고 Cloudflare로 실제 도메인 연결",
   "실운영 HTTPS 환경에서 드러난 SSE 재연결 반복과 서브도메인 OAuth 콜백 인증 실패 해결",
   "Prometheus·Grafana·Jaeger·Kiali 관측 스택을 직접 구축해 읽기 전용으로 공개",
+  "운영 중 파일 저장소를 MinIO에서 Cloudflare R2로, DB를 공용 네임스페이스로 무중단 이전 — k6 작업 14,760건 실패 0, 쓰기 응답 121건을 새 DB와 대조 ([마이그레이션 상세](/projects/oci-db-minio-migration/))",
 ]
 
 [[items]]

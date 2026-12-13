@@ -1,5 +1,6 @@
 # 기술 역량. 항목은 실제 리포지토리(FileinNOut / Callog / HanGat_Map)의
 # build.gradle · package.json · Dockerfile · Helm · Jenkinsfile · GitHub Actions를 확인해 정리했다.
+# Cloudflare·Cloudflare R2·Terraform은 세 서비스를 함께 운영하는 OCI 인프라와 마이그레이션 작업 기준이다.
 # used 값: F = File in & Out, C = Callog, H = 한갓지도
 
 [[groups]]
@@ -39,6 +40,7 @@ label = "Backend"
   items = [
     { name = "MinIO", badge = "Mi", badgeClass = "ib-minio", used = ["F", "H"] },
     { name = "AWS S3", icon = "amazonwebservices/amazonwebservices-plain-wordmark.svg", used = ["F", "C"] },
+    { name = "Cloudflare R2", icon = "cloudflare/cloudflare-original.svg", used = ["F", "C", "H"] },
   ]
 
 [[groups]]
@@ -74,9 +76,16 @@ label = "DevOps"
   [[groups.rows]]
   label = "클라우드·서버"
   items = [
-    { name = "OCI", icon = "oracle/oracle-original.svg", used = ["F", "H"] },
+    { name = "OCI", icon = "oracle/oracle-original.svg", used = ["F", "C", "H"] },
     { name = "AWS (EC2·RDS·S3)", icon = "amazonwebservices/amazonwebservices-plain-wordmark.svg", used = ["F", "C"] },
+    { name = "Cloudflare (DNS·프록시)", icon = "cloudflare/cloudflare-original.svg", used = ["F", "C", "H"] },
     { name = "Linux", icon = "linux/linux-original.svg", used = ["F", "C", "H"] },
+  ]
+
+  [[groups.rows]]
+  label = "IaC"
+  items = [
+    { name = "Terraform", icon = "terraform/terraform-original.svg", used = ["F", "C"] },
   ]
 
   [[groups.rows]]

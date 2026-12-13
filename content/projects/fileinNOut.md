@@ -24,7 +24,7 @@ architecture_after_label = "After · 수료 후 개인 운영 (OCI k3s)"
 architecture_compare_note = "팀 프로젝트 당시에는 AWS 구성으로 배포했습니다. 수료 후 개인 운영으로 이어가면서 OCI k3s 환경을 새로 구축했으며, 기존 데이터를 옮기는 마이그레이션은 진행하지 않았습니다. After 그림은 이후 OCI 안에서 DB를 공용 data 네임스페이스로, 파일을 Cloudflare R2로 옮긴 뒤의 구성입니다."
 
 [[highlights]]
-value = "수료 후 127 커밋"
+value = "수료 후 179 커밋"
 label = "단독 운영·고도화"
 
 [[highlights]]
@@ -45,8 +45,9 @@ note = "팀 프로젝트 종료 후 개인 리포지토리로 이어받아 실�
 items = [
   "**SSE 운영 안정화** — 프록시를 경유하는 실운영 HTTPS 환경으로 이전하며 새로 드러난 연결 끊김·재연결 반복을 단일 연결 통합 + 15초 heartbeat 구조로 해결 → 아래 트러블슈팅 3",
   "**OAuth 안정화** — 서브도메인 콜백 인증 실패를 상위 도메인 쿠키 공유로 해결, Tomcat RFC6265 쿠키 거부로 인한 500 오류 교정",
-  "**보안·운영** — DB·MinIO 자격증명을 ConfigMap에서 Secret으로 분리하고 회전 시 재기동 checksum 적용, MinIO presigned URL 외부 HTTPS 서명",
-  "**인프라** — Jenkins 파이프라인(GitHub push → 이미지 빌드 → Docker Hub → Helm 배포)으로 OCI ARM64 노드 k3s에 자동 배포",
+  "**보안·운영** — DB·MinIO 자격증명을 ConfigMap에서 Secret으로 분리하고 회전 시 재기동 checksum 적용, MinIO presigned URL 외부 HTTPS 서명(R2 전환 전)",
+  "**인프라** — Jenkins 파이프라인(GitHub push → 이미지 빌드 → Docker Hub → Helm 배포)으로 OCI ARM64 노드 k3s에 자동 배포, 2026.12 `lumisia.dev` 도메인과 새 고정 IP로 이전",
+  "**무중단 마이그레이션** — 운영 중 파일 저장소를 MinIO에서 Cloudflare R2로, DB를 공용 `data` 네임스페이스로 이전. 저장소 전환 중 k6 작업 14,760건 실패 0, DB 전환 쓰기 응답 121건을 새 DB와 대조 → [마이그레이션 상세](/projects/oci-db-minio-migration/)",
   "**관측 스택 공개** — Prometheus·Grafana·Jaeger·Kiali 직접 구축, 위 모니터링 버튼에서 읽기 전용 실시간 확인",
   "**기능·품질** — 워크스페이스 버전 비교·복구, 파일 스트리밍 다운로드, 공개 데모 계정 + 저장 쿼터, SSE·OAuth·스토리지 회귀 테스트 작성",
 ]
@@ -396,6 +397,9 @@ result = '''
 <span class="stack"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prometheus/prometheus-original.svg" alt="Prometheus 아이콘">Prometheus</span>
 <span class="stack"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg" alt="Grafana 아이콘">Grafana</span>
 <span class="stack"><span class="icon-badge">Ja</span>Jaeger</span>
+<span class="stack"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg" alt="Cloudflare 아이콘">Cloudflare R2</span>
+<span class="stack"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" alt="Terraform 아이콘">Terraform</span>
+<span class="stack"><span class="icon-badge">k6</span>k6</span>
 </div>
 </div>
 

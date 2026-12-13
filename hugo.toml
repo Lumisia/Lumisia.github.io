@@ -5,7 +5,7 @@ title = "최재원 | Backend Developer"
 theme = "PaperMod"
 
 [params]
-  description = "백엔드 개발자 최재원. Jenkins와 k8s 배포 운영, Spring Boot 기반 Restful API 개발, JPA와 Redis 성능 최적화, 세 팀 프로젝트와 모듈러 아키텍처 개선 경험."
+  description = "백엔드 개발자 최재원. Jenkins와 k8s 배포 운영, 운영 중 DB·파일 저장소 무중단 마이그레이션, Spring Boot 기반 Restful API 개발, JPA와 Redis 성능 최적화, 세 팀 프로젝트와 모듈러 아키텍처 개선 경험."
   defaultTheme = "light"
   disableThemeToggle = true
   githubUser = "Lumisia"
