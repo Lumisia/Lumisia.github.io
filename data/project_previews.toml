@@ -158,7 +158,7 @@ result = "재배포 뒤에도 공용 MariaDB에 연결됐습니다. 이전 전�
 period = "2026.11.25 ~ 2026.12.08 · 개인 운영"
 summary = "File in & Out과 한갓제주의 파일 저장소를 운영 중에 MinIO에서 Cloudflare R2로 전환하고, Callog도 R2에 연결했습니다. File in & Out과 Callog는 공용 MariaDB를 사용합니다."
 intro = "File in & Out은 롤링 배포로 파일 저장소를 R2로 전환하고, Callog는 롤링 배포로 R2에 연결해 R2의 파일을 직접 읽는지 확인했습니다. 공용 DB 이전은 별도로 진행했습니다. File in & Out은 운영 중에 전환해 쓰기 응답 121건을 새 DB 행과 대조했고, 데모 서비스인 Callog는 계획 중단 방식으로 옮겨 테이블 57개를 대조했습니다."
-note = "2026년 12월 8일 재측정까지 반영했습니다."
+note = "2026년 12월 8일 재측정까지 반영했습니다. 12월 11~12일 도메인 전환은 후속 작업으로 함께 정리했습니다."
 tech = ["k3s", "Helm", "Terraform", "Jenkins", "Cloudflare R2", "OCI Object Storage", "MariaDB", "k6"]
 roles = [
   { label = "설계", text = "공용 계층 분리·R2 전환 순서와 되돌리기 계획" },
@@ -186,7 +186,7 @@ result = "시험한 확장자(txt·png·jpg·bin·csv) 모두 첫 요청에 성�
 
 [[oci-db-minio-migration.cases]]
 label = "DB 전환·재시작 리허설"
-summary = "DB 전환과 재시작 리허설에서 끊긴 연결로 HTTP 500 네 건이 발생했습니다. 운영 전환 전 세션 종료 방식과 앱의 연결 오류 처리를 바꿨습니다."
+summary = "DB 전환 리허설 B에서 끊긴 연결로 HTTP 500 2건이 났고, 재시작 리허설 C에서는 실패로 응답한 쓰기 18건이 실제로 저장됐습니다. 운영 전환 전에 멱등성 키·요청 기한 전달·1회 재시도·정상 종료를 적용했습니다."
 result = "운영 전환에서 관측한 요청 362건 모두 HTTP 200. 쓰기 응답 121건을 새 DB에서 대조했습니다."
 
 [[oci-db-minio-migration.cases]]
@@ -195,9 +195,9 @@ summary = "공용 DB 전환을 검증한 뒤 File in & Out의 옛 DB 복사본�
 result = "운영 배포 뒤 옛 DB 쓰기 0건, 공용 DB의 File in & Out 테이블 25개와 앱 연결 10개 확인"
 
 [[oci-db-minio-migration.cases]]
-label = "공인 IP 공개"
-summary = "공개 PR에 올라간 운영 원본 IP를 시험 코드의 실행 설정으로 분리하고, 로컬 작업 폴더와 커밋·푸시 검사로 새 노출을 줄였습니다."
-result = "당시 자체 시험 22개 통과, 전환 후 임시 도구 제거. 최초 공개 이력은 남아 있습니다."
+label = "후속 작업 · 공인 IP 교체와 도메인 이전"
+summary = "(후속 작업 · 12월 11~12일) 공개 PR에 올라간 운영 원본 IP를 실행 설정으로 분리하고, 새 예약 IP와 lumisia.dev 도메인으로 옮겼습니다."
+result = "새 도메인에서 프런트 2곳·API 2곳 HTTP 200, R2 버킷 3곳의 CORS 사전 요청 204"
 
 [[oci-db-minio-migration.results]]
 label = "한갓제주 전환"
