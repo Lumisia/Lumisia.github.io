@@ -28,13 +28,16 @@
           <div class="hero-competencies" aria-labelledby="competencies-title">
             <h3 id="competencies-title">핵심 역량</h3>
             <ul>
-              <li><strong>Jenkins, k8s</strong>를 이용한 배포 파이프라인 설계 및 무중단 운영 경험 보유
-                <small class="hero-comp-note"><a href="{{ "projects/fileinnout/" | relURL }}">File in &amp; Out</a> · Argo Rollouts 블루/그린 배포로 무중단 전환을 구성한 경험</small>
-                <small class="hero-comp-note"><a href="{{ "projects/oci-db-minio-migration/" | relURL }}">무중단 마이그레이션</a> · 운영 중 File in &amp; Out의 파일 저장소와 DB를 옮기며 k6 요청 실패 0건</small></li>
-              <li><strong>Spring Boot 기반 Restful API</strong> 개발 및 개선 경험</li>
-              <li><strong>JPA 반복 쿼리 개선 및 Redis 캐시 적용</strong>을 통한 성능 최적화</li>
-              <li>팀 프로젝트 3회 및 <strong>모놀리스 아키텍처를 모듈러 아키텍처로 개선</strong>한 경험
-                <small class="hero-comp-note"><a href="{{ "projects/callog/" | relURL }}">Callog</a> · 단일 백엔드를 app·gateway·eureka 등 멀티 모듈로 나눈 시스템 아키텍처</small></li>
+              <li><strong>Spring Boot 기반 RESTful API 개발</strong>과 Spring Security 인증·인가 구현
+                <small class="hero-comp-note"><a href="{{ "projects/hangat-map/" | relURL }}">한갓지도</a> 소셜 로그인과 토큰 재발급 구현 · <a href="{{ "projects/callog/" | relURL }}">Callog</a> 조직과 역할별로 조회 범위 제한</small></li>
+              <li><strong>JPA 쿼리와 Redis 캐시 최적화</strong> 및 부하 테스트를 통한 성능 검증
+                <small class="hero-comp-note"><a href="{{ "projects/callog/" | relURL }}">Callog</a> 대시보드 처리량 13.9배로 증가 · <a href="{{ "projects/fileinnout/" | relURL }}">File in &amp; Out</a> 목록 조회 평균 테스트 시간 89.2% 단축</small></li>
+              <li><strong>WebSocket·SSE 실시간 동기화</strong>와 Redis 분산 락을 통한 동시성 제어
+                <small class="hero-comp-note"><a href="{{ "projects/fileinnout/" | relURL }}">File in &amp; Out</a> 블록 단위 동시 편집 구현 · <a href="{{ "projects/callog/" | relURL }}">Callog</a> 서버 간 예약 작업 중복 실행 방지</small></li>
+              <li><strong>Jenkins·Kubernetes·Helm 기반 배포 자동화</strong>와 운영 데이터 무중단 이전
+                <small class="hero-comp-note"><a href="{{ "projects/deploy-pipeline/" | relURL }}">File in &amp; Out 운영</a> · 저장소 전환 중 k6 작업 14,760건 성공 · <a href="{{ "projects/oci-db-minio-migration/" | relURL }}">DB 이전</a> 후 쓰기 응답 ID 121건 일치</small></li>
+              <li><strong>Claude Code와 Codex를 활용한 코드 교차 검토</strong> 및 오픈소스 개발
+                <small class="hero-comp-note"><a href="{{ "projects/ai-handoff/" | relURL }}">AI-handoff</a> · 두 도구 간에 작업 목표와 진행 상황을 전달하는 플러그인 설계·배포</small></li>
             </ul>
           </div>
 
