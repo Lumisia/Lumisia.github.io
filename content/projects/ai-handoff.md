@@ -14,7 +14,7 @@ repository = "https://github.com/Lumisia/aho__ai-handoff"
 live_demo = "https://github.com/Lumisia/aho__ai-handoff/releases"
 live_demo_label = "Releases"
 architecture_image = "images/projects/ai-handoff/ai-handoff-architecture.png"
-period = "2026.06.19 ~ 진행 중 (최신 v2.3.0)"
+period = "2026.06.19 ~ 진행 중 (최신 v2.3.1)"
 team = "개인 프로젝트"
 contributions_title = "내 역할"
 
@@ -248,6 +248,8 @@ assert!(fired);
 '''
 result = '''
 실제 Claude Code·Codex 데스크톱에서 네·아니오·기타를 각각 골라 본 뒤 이어지는 작업에서 다시 묻지 않는 것을 확인했고, '네'를 고른 경우에만 캡슐이 저장됐습니다. 수정은 v2.2.9에 들어갔고, Codex 질문 표시를 두 줄로 줄인 후속 수정과 함께 v2.3.0으로 배포했습니다.
+
+[v2.3.1](https://github.com/Lumisia/aho__ai-handoff/releases/tag/v2.3.1)에서는 같은 세션의 같은 5시간 구간에 한 번만 묻도록 했습니다. 한도가 일찍 초기화되면 새 구간에서 사용량이 설정한 기준에 다시 도달했을 때 질문합니다.
 '''
 
 [[troubleshooting]]
