@@ -620,6 +620,23 @@ body > .main {
  line-height: 1.15;
 }
 
+[data-project-open="project-fileinnout"] .project-card-media,
+#project-fileinnout .preview-cover,
+.entry-cover img[src*="/images/projects/fileinnout/"] {
+  background-color: var(--blue-soft);
+}
+
+.entry-cover img[src*="/images/projects/fileinnout/"] {
+  max-height: 520px;
+  object-fit: contain;
+}
+
+/* 좁은 미리보기에서는 갤러리 버튼이 구름 아래의 제품명을 가리지 않도록 공간을 둔다. */
+@media (max-width: 1024px) {
+  #project-fileinnout .preview-cover { aspect-ratio: auto; padding-bottom: 40px; }
+  #project-fileinnout .preview-cover img { aspect-ratio: 16 / 9; height: auto; }
+}
+
 .project-cover {
  display: block;
  width: 100%;
