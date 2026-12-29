@@ -45,51 +45,21 @@ jobs:
       - name: Skip GitHub contributions refresh
         if: ${{ env.METRICS_TOKEN == '' }}
         run: echo "::warning::METRICS_TOKEN is not set; using the committed contribution data."
-      - name: Fetch Tistory blog posts
-        run: |
-          python3 << 'EOF'
-          import urllib.request
-          import xml.etree.ElementTree as ET
-          import json
-          import os
-          from email.utils import parsedate_to_datetime
-
-          try:
-              url = "https://lumisia.tistory.com/rss"
-              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-              with urllib.request.urlopen(req, timeout=15) as resp:
-                  content = resp.read()
-
-              tree = ET.fromstring(content)
-              channel = tree.find("channel")
-              items = []
-              for item in channel.findall("item")[:5]:
-                  pub_date = item.findtext("pubDate", "")
-                  try:
-                      dt = parsedate_to_datetime(pub_date)
-                      formatted = dt.strftime("%Y.%m.%d")
-                  except Exception:
-                      formatted = pub_date[:10]
-                  items.append({
-                      "title": item.findtext("title", ""),
-                      "link":  item.findtext("link", ""),
-                      "date":  formatted,
-                  })
-
-              os.makedirs("data", exist_ok=True)
-              with open("data/posts.json", "w", encoding="utf-8") as f:
-                  json.dump(items, f, ensure_ascii=False, indent=2)
-              print(f"Fetched {len(items)} posts")
-          except Exception as e:
-              print(f"RSS fetch failed: {e}")
-          EOF
+      - name: Test Tistory blog collector
+        run: python3 -m unittest discover -s scripts -p test_fetch_tistory_posts.py
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+      - name: Fetch Tistory blog posts
+        env:
+          PUBLISHED_POSTS: ${{ steps.pages.outputs.base_url }}/blog-posts.json
+        run: python3 scripts/fetch_tistory_posts.py "$PUBLISHED_POSTS"
       - name: Build with Hugo
         env:
           HUGO_ENVIRONMENT: production
         run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Include the last valid blog list in the Pages deployment
+        run: cp data/posts.json public/blog-posts.json
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
